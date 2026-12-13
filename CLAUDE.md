@@ -32,7 +32,7 @@ GitHub Actions (`.github/workflows/`): `ci.yml` runs openspec validate (and fail
 
 ## OpenSpec
 
-Spec-driven development via [OpenSpec](https://github.com/Fission-AI/OpenSpec) (`openspec/` dir, `spec-driven` schema). Change proposals live in `openspec/changes/`, accepted specs in `openspec/specs/`. Start a change with `/opsx:propose "idea"`; archive completed changes with `npx openspec archive`. `npx openspec validate --all` runs in pre-commit. The `.claude/commands` and `.claude/skills` files it generates are git-ignored — regenerate on a fresh clone with `npx openspec init --tools claude`.
+Spec-driven development via [OpenSpec](https://github.com/Fission-AI/OpenSpec) (`openspec/` dir, `spec-driven` schema). Change proposals live in `openspec/changes/`, accepted specs in `openspec/specs/`. Start a change with the `/openspec-propose "idea"` skill; archive completed changes with `/openspec-archive-change` (or `npx openspec archive`). `npx openspec validate --all` runs in pre-commit. OpenSpec 2 installs skills only (no slash commands), into `.agents/skills/` and `.claude/skills/`; both are git-ignored — regenerate on a fresh clone with `npx openspec init --scope project --tools claude`, and refresh after an OpenSpec upgrade with `npx openspec update`. The `tar` override in `package.json` patches advisories that reach us only through openspec's `skills` dependency (which pins `tar@^7`); drop it once `skills` moves to `tar@8`.
 
 ## Architecture
 
